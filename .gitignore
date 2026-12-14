@@ -1,0 +1,39 @@
+/backups/
+# Local secrets
+**/.env
+**/.env.*
+!**/.env.example
+
+# Dependencies and generated frontend output
+**/node_modules/
+**/vendor/
+**/dist/
+
+# Local diagrams and generated artifacts that are outside the application
+/*.drawio
+/*.svg
+/*.png
+/*.zip
+/output/
+/tmp/
+/.vscode/
+
+# Laravel runtime files
+backend/storage/logs/*
+backend/storage/app/public/*
+backend/storage/framework/cache/data/*
+backend/storage/framework/sessions/*
+backend/storage/framework/views/*
+backend/bootstrap/cache/*.php
+backend/database/*.sqlite
+backend/database/import/*.sql
+backend/public/build/
+backend/public/hot
+backend/public/storage
+
+# Private migration exports can contain personal data and password hashes
+migration/*.sql
+migration/*.zip
+migration/*.7z
+migration/*.csv
+migration/*.pem

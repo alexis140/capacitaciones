@@ -1,0 +1,59 @@
+services:
+  - type: web
+    name: capacitaciones-itcha
+    runtime: docker
+    plan: free
+    region: virginia
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    healthCheckPath: /up
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      - key: APP_KEY
+        generateValue: true
+      - key: APP_URL
+        fromService:
+          type: web
+          name: capacitaciones-itcha
+          envVarKey: RENDER_EXTERNAL_URL
+      - key: APP_TIMEZONE
+        value: America/El_Salvador
+      - key: LOG_CHANNEL
+        value: stderr
+      - key: LOG_LEVEL
+        value: warning
+      - key: PORT
+        value: "8080"
+      - key: RUN_MIGRATIONS
+        value: "true"
+      - key: RUN_INITIAL_ADMIN
+        value: "false"
+      - key: DB_CONNECTION
+        value: mysql
+      - key: DB_HOST
+        sync: false
+      - key: DB_PORT
+        value: "4000"
+      - key: DB_DATABASE
+        sync: false
+      - key: DB_USERNAME
+        sync: false
+      - key: DB_PASSWORD
+        sync: false
+      - key: MYSQL_ATTR_SSL_CA
+        value: /etc/ssl/certs/ca-certificates.crt
+      - key: SESSION_DRIVER
+        value: file
+      - key: CACHE_STORE
+        value: file
+      - key: QUEUE_CONNECTION
+        value: sync
+      - key: FILESYSTEM_DISK
+        value: public
+      - key: PUBLIC_DISK_DRIVER
+        value: s3
+      - key: INITIAL_ADMIN_NAME
+        value: Administrador
