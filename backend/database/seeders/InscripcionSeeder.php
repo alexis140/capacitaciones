@@ -65,6 +65,7 @@ class InscripcionSeeder extends Seeder
             }
         }
 
+        if (!\App\Models\User::whereKey(1)->exists()) { return; }
         Notificacion::crear(
             'Bienvenido al sistema',
             'Bienvenido al Sistema de Gestión de Capacitaciones del ITCHA',
